@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><title>Kuukausivastaavan työkalu</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6f5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vastaavan työkalu">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--tx:#1d2a26;--mut:#66726d;--pri:#2f6f5e;--prit:#fff;--ok:#dff3e6;--okt:#17623a;--warn:#ffe9c7;--warnt:#8a4b00;--bad:#ffd9d9;--badt:#a01818;--line:#d6dedb;--inp:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1c2421;--tx:#e8efec;--mut:#9aa8a2;--pri:#4fae94;--prit:#0b1411;--ok:#1d3b2b;--okt:#8fe0b0;--warn:#44331a;--warnt:#ffcf8a;--bad:#471f1f;--badt:#ffb0b0;--line:#2f3a36;--inp:#141a18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1c2421;--tx:#e8efec;--mut:#9aa8a2;--pri:#4fae94;--prit:#0b1411;--ok:#1d3b2b;--okt:#8fe0b0;--warn:#44331a;--warnt:#ffcf8a;--bad:#471f1f;--badt:#ffb0b0;--line:#2f3a36;--inp:#141a18;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.35 Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:0 12px 40px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;padding:10px 0;z-index:5}
+.tabs button{flex:1;padding:14px 6px;font-size:17px;font-weight:700;border:2px solid var(--pri);border-radius:12px;background:var(--card);color:var(--pri)}
+.tabs button.on{background:var(--pri);color:var(--prit)}
+h2{font-size:21px;margin:10px 0}h3{font-size:19px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+select,input{font:inherit;color:var(--tx);background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:50px}
+select{width:100%}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:50px;height:50px;font-size:26px;font-weight:700;border-radius:12px;border:1px solid var(--pri);background:var(--card);color:var(--pri)}
+.step input{width:84px;text-align:center;font-weight:700;font-size:20px;padding:8px}
+.big{width:100%;padding:16px;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--pri);color:var(--prit);margin-top:4px}
+.ghost{background:var(--card);color:var(--pri);border:2px solid var(--pri)}
+.x{border:0;background:none;color:var(--badt);font-size:15px;padding:10px 4px;font-weight:700}
+.mut{color:var(--mut);font-size:15px}
+.st{border-radius:10px;padding:10px;margin-top:8px;font-size:16px;background:var(--warn);color:var(--warnt)}
+.st.ok{background:var(--ok);color:var(--okt)}.st.bad{background:var(--bad);color:var(--badt)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.m{background:#d9822b}.s{background:#3a7ca5}
+details{margin:12px 0}summary{font-weight:700;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.pr input,.pr select{width:100%}.pr .w{grid-column:1/3}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-top:1px solid var(--line)}td:last-child{text-align:right}
+h1{font-size:22px;margin:14px 0 0;color:var(--pri)}.big.sm{width:auto;padding:12px 16px}.lp{font-size:19px}.lp li{margin:4px 0}
+@media print{.tabs,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #000}}
+:root{--bl:#e6f0fa;--bl2:#3a7ca5;--blt:#245a82;--gl:#e5f4ec;--glt:#1d5446}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bl:#16283a;--bl2:#4b93c2;--blt:#9cc9ea;--gl:#14301f;--glt:#8fe0b0}}
+:root[data-theme="dark"]{--bl:#16283a;--bl2:#4b93c2;--blt:#9cc9ea;--gl:#14301f;--glt:#8fe0b0}
+.box{border:2px solid var(--line);border-radius:12px;padding:10px;margin-top:12px}.bt{font-weight:700;font-size:14px;letter-spacing:.4px;margin-bottom:6px}.tg{font-size:14px!important;padding:10px 12px!important}
+.bd{padding:6px 12px;border-radius:20px;font-weight:700;font-size:15px;background:var(--warn);color:var(--warnt)}.bd.ok{background:var(--ok);color:var(--okt)}.bd.bad{background:var(--badt);color:var(--card)}.st.bad{border:2px solid var(--badt);font-weight:700}
+.st.info{background:var(--bl);color:var(--blt)}
+.card{scroll-margin-top:72px}.lk{display:inline-block;border:0;background:none;padding:6px 0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-align:left}.hl{animation:fl 1.6s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--badt)}100%{box-shadow:none}}
+</style></head><body>
+<div id="app"></div>
+<script>
+var KEY="kvt-v2",CF=null;
+var DEF={ver:3,tab:0,pn:"",
+products:[{id:"p1",n:"Suklaapiirakka",t:"m",per:32,u:"levyä"},{id:"p2",n:"Rahkapiirakka",t:"m",per:32,u:"levyä"},{id:"p3",n:"Pulla",t:"m",per:40,u:"pussia"},{id:"p4",n:"Pitsa",t:"s",per:16,u:"levyä"},{id:"p5",n:"Sämpylä",t:"s",per:30,u:"pussia",max:150},{id:"p6",n:"Kinkkukierre",t:"s",per:1,u:"kpl"},{id:"p7",n:"Riisipiirakka",t:"s",per:70,u:"laatikkoa"}],
+freezer:[],
+tpl:[{id:"ti",n:"Ti Kerho",m:70,s:0},{id:"ke",n:"Ke Seurat",m:130,s:220},{id:"pe",n:"Pe Nupe",m:200,s:260},{id:"su",n:"Su Seurat",m:280,s:300}],
+ev:[{id:"e1",t:"ti",g:"a"},{id:"e2",t:"ke",g:"a"},{id:"e3",t:"pe",g:"b"},{id:"e4",t:"su",g:"b"},{id:"e5",t:"ti",g:"c"},{id:"e6",t:"ke",g:"c"}]};
+var G={a:"Kuluva viikko: ti ja ke (edellisellä viikolla suunnitellut)",b:"Kuluva viikko: pe ja su",c:"Ensi viikko: ti ja ke"};
+var S=load();
+if(!S.ver){S.ev.forEach(function(e){for(var k in(e.plan||{})){var p=P(k);if(p&&p.per>1)e.plan[k]=Math.ceil(e.plan[k]/p.per)}});S.ver=3}
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function uid(){return"e"+Date.now()+Math.floor(Math.random()*999)}
+function P(id){return S.products.filter(function(p){return p.id===id})[0]}
+function E(id){return S.ev.filter(function(e){return e.id===id})[0]}
+function TP(id){return S.tpl.filter(function(t){return t.id===id})[0]}
+function num(v){v=parseInt(v,10);return isNaN(v)||v<0?0:v}
+function nm(e){return e.t?TP(e.t).n:(e.n||"Ylimääräinen")}
+function base(e,t){return e.t?TP(e.t)[t]:(e[t]||0)}
+function tgt(e,t){var o=t=="m"?e.om:e.os;return o!=null?o:base(e,t)}
+function act(){return S.ev.filter(function(e){return!e.off})}
+function fpids(){var a=[];S.freezer.forEach(function(f){if(P(f.p)&&a.indexOf(f.p)<0)a.push(f.p)});return a}
+function stock(id){return S.freezer.filter(function(f){return f.p===id}).reduce(function(a,f){return a+f.q*P(id).per},0)}
+function planned(id){return act().reduce(function(a,e){return a+((e.plan||{})[id]||0)*P(id).per},0)}
+function rem(id){return stock(id)-planned(id)}
+function stp(val,call,step){var cv="(+this.parentNode.getElementsByTagName('input')[0].value||0)",nf=' onmousedown="event.preventDefault()"';return '<div class="step"><button'+nf+' onclick="'+call.replace("$","Math.max(0,"+cv+"-"+step+")")+'">−</button><input type="number" inputmode="numeric" value="'+val+'" onchange="'+call.replace("$","this.value")+'"><button'+nf+' onclick="'+call.replace("$","("+cv+"+"+step+")")+'">+</button></div>'}
+function go(t){CF=null;S.tab=t;save();render();window.scrollTo(0,0)}
+function head(){var h='<h1 class="noprint">Kuukausivastaavan työkalu</h1><div class="tabs">';["1. Pakastin","2. Suunnitelma","3. Lappu"].forEach(function(n,i){h+='<button class="'+(S.tab==i?"on":"")+'" onclick="go('+i+')">'+n+'</button>'});return h+"</div>"}
+function opts(sel,ri){var used=S.freezer.filter(function(f,j){return j!=ri}).map(function(f){return f.p}),h=sel?"":'<option value="" selected disabled>Valitse tuote…</option>';[["m","Makeat"],["s","Suolaiset"]].forEach(function(g){var l=S.products.filter(function(p){return p.t==g[0]&&(p.id==sel||used.indexOf(p.id)<0)});if(!l.length)return;h+='<optgroup label="'+g[1]+'">';l.forEach(function(p){h+='<option value="'+p.id+'"'+(p.id==sel?" selected":"")+'>'+esc(p.n)+'</option>'});h+="</optgroup>"});return h}
+function addF(){if(S.freezer.some(function(f){return!f.p}))return;S.freezer.push({p:"",q:1});save();render()}
+function setFP(i,v){S.freezer[i].p=v;save();render()}
+function setFQ(i,v){S.freezer[i].q=num(v);save();render()}
+function delF(i){S.freezer.splice(i,1);save();render()}
+function setPlan(eid,id,v){var e=E(eid);e.plan=e.plan||{};e.plan[id]=num(v);save();render()}
+function setT(eid,t,v){var e=E(eid);if(e.t)e[t=="m"?"om":"os"]=(v===""?null:num(v));else e[t]=num(v);save();render()}
+function resetT(eid,t){E(eid)[t=="m"?"om":"os"]=null;save();render()}
+function setD(id,t,v){TP(id)[t]=num(v);save();render()}
+function setEN(eid,v){E(eid).n=v;save()}
+function tog(eid){var e=E(eid);e.off=!e.off;save();render()}
+function addE(g){S.ev.push({id:uid(),t:null,g:g,n:"",m:0,s:0,manual:g=="a"});save();render()}
+function delE(eid){if(CF!=eid){CF=eid;render();return}CF=null;S.ev=S.ev.filter(function(e){return e.id!=eid});save();render()}
+function setProd(id,k,v){var p=P(id);if(k=="per")v=Math.max(1,num(v));if(k=="max")v=num(v)||undefined;p[k]=v;save();render()}
+function delP(id){if(CF!=id){CF=id;render();return}CF=null;S.products=S.products.filter(function(p){return p.id!=id});S.freezer=S.freezer.filter(function(f){return f.p!=id});S.ev.forEach(function(e){if(e.plan)delete e.plan[id]});save();render()}
+function addP(){var n=document.getElementById("nn").value.trim();if(!n)return;S.products.push({id:"p"+Date.now(),n:n,t:document.getElementById("nt").value,per:Math.max(1,num(document.getElementById("np").value)||1),u:document.getElementById("nu").value});save();render()}
+function newWeek(){if(CF!="week"){CF="week";render();return}CF=null;var n=[];S.ev.filter(function(e){return e.g=="c"}).forEach(function(e){e.g="a";e.allow=Object.keys(e.plan||{}).filter(function(k){return e.plan[k]>0});e.manual=false;n.push(e)});[["pe","b"],["su","b"],["ti","c"],["ke","c"]].forEach(function(x){n.push({id:uid(),t:x[0],g:x[1]})});S.ev=n;S.freezer=[];S.tab=0;save();render()}
+function newMonth(){if(CF!="month"){CF="month";render();return}CF=null;S.ev=JSON.parse(JSON.stringify(DEF.ev));S.freezer=[];S.pn="";S.tab=0;save();render()}
+function rb(){return'<div class="card" style="margin-top:16px"><h3>Uusi jakso</h3><button class="big ghost" onclick="newWeek()">'+(CF=="week"?"Varmista: ensi viikon ti ja ke jäävät voimaan ja vähennetään pakastimesta, pakastin tyhjenee":"Aloita uusi viikko")+'</button><p class="mut">Ensi viikon ti ja ke siirtyvät kuluvaan viikkoon ja vähennetään pakastimesta.</p><button class="big ghost" style="margin-top:8px" onclick="newMonth()">'+(CF=="month"?"Varmista: kaikki suunnitelmat ja pakastin tyhjennetään":"Aloita uusi kuukausi")+'</button><p class="mut">Puhtaalta pöydältä: poistaa kaikki aiemmat suunnitelmat. Tuotelista ja oletusmäärät säilyvät. Kirjaa sen jälkeen edellisen vastaavan suunnittelemat ti ja ke.</p></div>'}
+function viewF(){
+var h="<h2>Mitä pakastimesta löytyy?</h2>";
+if(!S.freezer.length)h+='<div class="card mut">Paina “+ Lisää tuote”, valitse tuote ja kirjoita montako pussia tai levyä on.</div>';
+S.freezer.forEach(function(f,i){var p=P(f.p);if(!p){h+='<div class="card"><select onchange="setFP('+i+',this.value)">'+opts("",i)+'</select><div class="row" style="justify-content:flex-end"><button class="x" onclick="delF('+i+')">Poista rivi</button></div></div>';return}
+h+='<div class="card"><select onchange="setFP('+i+',this.value)">'+opts(f.p,i)+'</select><div class="row">'+stp(f.q,"setFQ("+i+",$)",1)+'<span>'+esc(p.u)+'</span></div><div class="row" style="justify-content:space-between"><b>= '+f.q*p.per+' kpl</b><button class="x" onclick="delF('+i+')">Poista rivi</button></div></div>'});
+h+=(S.freezer.some(function(f){return!f.p})||fpids().length>=S.products.length?'<p class="mut">Valitse ensin tuote yllä olevalta riviltä.</p>':'<button class="big ghost" onclick="addF()">+ Lisää tuote</button>');
+var m=0,s=0;fpids().forEach(function(id){(P(id).t=="m"?m+=stock(id):s+=stock(id))});
+if(S.freezer.length)h+='<p class="mut">Yhteensä: makeaa '+m+' kpl, suolaista '+s+' kpl</p><button class="big" onclick="go(1)">Seuraava: suunnitelma →</button>';
+h+=rb()+'<details><summary>Tuotelista: lisää, muokkaa, poista</summary>';
+S.products.forEach(function(p){var q="'"+p.id+"'";h+='<div class="card"><div class="pr"><input class="w" value="'+esc(p.n)+'" onchange="setProd('+q+',\'n\',this.value)"><select onchange="setProd('+q+',\'t\',this.value)"><option value="m"'+(p.t=="m"?" selected":"")+'>Makea</option><option value="s"'+(p.t=="s"?" selected":"")+'>Suolainen</option></select><input type="text" value="'+esc(p.u)+'" onchange="setProd('+q+',\'u\',this.value)"><span class="mut">kpl / '+esc(p.u)+':</span><input type="number" inputmode="numeric" value="'+p.per+'" onchange="setProd('+q+',\'per\',this.value)"><span class="mut">max kpl / tilaisuus:</span><input type="number" inputmode="numeric" placeholder="ei rajaa" value="'+(p.max||"")+'" onchange="setProd('+q+',\'max\',this.value)"></div><button class="x" onclick="delP('+q+')">'+(CF==p.id?"Varmista poisto":"Poista tuote")+'</button></div>'});
+h+='<div class="card"><h3>Uusi tuote</h3><div class="pr" style="border:0;margin:0;padding:0"><input class="w" id="nn" placeholder="Nimi, esim. Korvapuusti"><select id="nt"><option value="m">Makea</option><option value="s">Suolainen</option></select><select id="nu"><option>levyä</option><option>pussia</option><option>laatikkoa</option><option>kpl</option></select><span class="mut">kpl / yksikkö:</span><input id="np" type="number" inputmode="numeric" value="1"></div><button class="big" onclick="addP()">Lisää tuote</button></div></details>';
+return h}
+function prow(e,pid,q){var p=P(pid),n=(e.plan||{})[pid]||0,pc=n*p.per,un=p.per>1,b=before(pid,e);
+return'<div class="row" style="justify-content:space-between"><span>'+esc(p.n)+' <span class="mut">('+(un?esc(p.u):"kpl")+')</span><br>'+(n?'<b>'+(un?n+' '+esc(p.u)+' = ':'')+pc+' kpl</b><br>':'')+'<span class="mut">pakastimessa nyt '+(un?Math.floor(b/p.per)+' '+esc(p.u)+' / ':'')+b+' kpl'+(p.max?", max "+p.max+" kpl":"")+'</span></span>'+stp(n,"setPlan("+q+",'"+pid+"',$)",un?1:10)+'</div>'+(p.max&&pc>p.max?'<div class="st bad">⚠ Yli maksimin ('+p.max+' kpl)</div>':"")}
+function sugg(e,t,miss){var pl=e.plan||{},left=miss,o=[],seur=e.t=="ke"||e.t=="su";
+var c=fpids().filter(function(id){return P(id).t==t}).map(function(id){var p=P(id),r=rem(id);if(p.max)r=Math.min(r,p.max-(pl[id]||0)*p.per);return{p:p,r:r,u:Math.floor(r/p.per),s:(pl[id]||0)>0}}).filter(function(x){return x.u>0}).sort(function(a,b){return b.r-a.r});
+var ksel=fpids().filter(function(id){return P(id).t==t&&(pl[id]||0)>0}).length,k=seur&&ksel<2?2-ksel:0,pool=c.filter(function(x){return!x.s}),first=pool.slice(0,k),spread=k==2&&first.length==2,ord2=first.concat(c.filter(function(x){return first.indexOf(x)<0}));
+ord2.forEach(function(x,i){if(left<=0)return;var want=spread&&i==0?Math.ceil(miss/2):left,u=Math.min(x.u,Math.max(1,Math.ceil(want/x.p.per)));o.push("<b>"+esc(x.p.n)+" "+u+" "+esc(x.p.u)+"</b> ("+u*x.p.per+" kpl)");left-=u*x.p.per});
+var s=o.length?"Ehdotus"+(seur?" (kaksi lajia)":"")+": "+o.join(" + ")+". ":"";
+if(left>0)s+=(o.length?"Vielä puuttuu "+left+" kpl":"Pakastimessa ei ole vapaata "+(t=="m"?"makeaa":"suolaista"))+" – leivo lisää.";return s}
+function sect(e,t,q){var ids=fpids().filter(function(id){return P(id).t==t}),pl=e.plan||{},sel=0;ids.forEach(function(id){sel+=(pl[id]||0)*P(id).per});
+var tg=tgt(e,t),miss=tg-sel,lb=t=="m"?"makeaa":"suolaista",h='<div style="margin-top:12px"><div class="row" style="justify-content:space-between;margin:0"><b><span class="dot '+t+'"></span>'+(t=="m"?"Makeat":"Suolaiset")+'</b>';
+var ovb=miss<0&&-miss>10&&ids.some(function(id){return(pl[id]||0)>0&&sel-P(id).per>=tg});
+if(tg||sel)h+=miss>0?'<span class="bd">Vielä '+miss+' kpl</span>':!ovb?'<span class="bd ok">Valmis ✔ '+sel+' / '+tg+'</span>':'<span class="bd bad">⚠ YLI +'+(-miss)+' kpl</span>';
+h+='</div>';
+if(miss>0)h+='<div class="st">Tarvitaan vielä <b>'+miss+' kpl</b> '+lb+'. '+sugg(e,t,miss)+'</div>';
+if(ovb)h+='<div class="st bad">⚠ Valittu '+sel+' kpl, tavoite '+tg+' kpl: yli '+(-miss)+' kpl. Vähennä tarjottavia tai nosta tavoitetta.</div>';
+var ks=ids.filter(function(id){return(pl[id]||0)>0}).length,sr=e.t=="ke"||e.t=="su";
+if(sr&&tg>0&&ks<2&&miss<=0)h+='<div class="st info">Seuroissa tarjotaan yleensä kaksi lajia – lisää vielä yksi.</div>';
+if(sr&&ks>2)h+='<div class="st info">Yleensä kaksi lajia – nyt valittuna '+ks+'.</div>';
+ids.forEach(function(id){h+=prow(e,id,q)});return h+'</div>'}
+function jump(eid){var el=document.getElementById("ev-"+eid);if(!el)return;try{el.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){el.scrollIntoView()}el.classList.remove("hl");void el.offsetWidth;el.classList.add("hl");setTimeout(function(){el.classList.remove("hl")},1800)}
+function origin(id){var o=ord();for(var i=0;i<o.length;i++){var v=((o[i].plan||{})[id]||0)*P(id).per;if(v>0&&before(id,o[i])-v<0)return o[i]}return null}
+function when(e){return nm(e)+(e.g=="c"?" (ensi viikko)":"")}
+function repl(e,pid){var p=P(pid),pl=e.plan||{},b=before(pid,e),v=(pl[pid]||0)*p.per,miss=v-b;if(miss<=0)return"";
+var cut=Math.ceil(miss/p.per),s="Vähennä <b>"+esc(p.n)+" "+cut+" "+(p.per>1?esc(p.u):"kpl")+"</b>"+(p.per>1?" (−"+cut*p.per+" kpl)":"")+" ja ota tilalle ",need=cut*p.per,o=[];
+fpids().filter(function(id){return id!=pid&&P(id).t==p.t}).map(function(id){var a=P(id),f=before(id,e)-(pl[id]||0)*a.per;if(a.max)f=Math.min(f,a.max-(pl[id]||0)*a.per);return{a:a,f:f,u:Math.floor(f/a.per)}}).filter(function(x){return x.u>0}).sort(function(x,y){return y.f-x.f}).forEach(function(x){if(need<=0)return;var u=Math.min(x.u,Math.ceil(need/x.a.per));o.push("<b>"+esc(x.a.n)+" +"+u+" "+(x.a.per>1?esc(x.a.u):"kpl")+"</b> ("+u*x.a.per+" kpl)");need-=u*x.a.per});
+if(!o.length)return"Ei korvaavaa "+(p.t=="m"?"makeaa":"suolaista")+" pakastimessa. Vähennä tuotetta tai leivo lisää.";
+return s+o.join(" + ")+"."+(need>0?" Vielä puuttuu "+need+" kpl – leivo lisää.":"")}
+function ord(){var o=[];["a","b","c"].forEach(function(g){S.ev.forEach(function(e){if(e.g==g&&!e.off)o.push(e)})});return o}
+function before(id,e){var s=stock(id),o=ord();for(var i=0;i<o.length&&o[i]!==e;i++)s-=((o[i].plan||{})[id]||0)*P(id).per;return s}
+function ida(e){var a=(e.allow||[]).slice();Object.keys(e.plan||{}).forEach(function(k){if(e.plan[k]>0&&a.indexOf(k)<0)a.push(k)});return a.filter(function(k){return P(k)})}
+function setMan(eid){E(eid).manual=true;save();render()}
+function card(e){var q="'"+e.id+"'",pl=e.plan||{},g=e.g,h='<section class="card" id="ev-'+e.id+'"><div class="row" style="justify-content:space-between;margin:0">';
+h+=e.t?'<h3 style="margin:0">'+esc(nm(e))+'</h3>':'<input style="flex:1;min-width:0" value="'+esc(e.n||"")+'" placeholder="Tilaisuuden nimi" onchange="setEN('+q+',this.value)">';
+h+='<button class="big ghost sm tg" onclick="tog('+q+')">'+(e.off?"Tilaisuus pidetään":"Ei tilaisuutta "+(g=="c"?"ensi":"tällä")+" viikolla")+'</button></div>';
+var del=e.t?"":'<button class="x" onclick="delE('+q+')">'+(CF==e.id?"Varmista poisto":"Poista tilaisuus")+'</button>';
+if(e.off)return h+'<p class="mut">Ei tilaisuutta – ei lasketa mukaan.</p>'+del+'</section>';
+var ids=g=="a"?(e.manual?fpids():ida(e)):fpids();
+if(g=="a"&&!ids.length)return h+'<div class="box" style="background:var(--gl);border-color:var(--pri)">Ei vielä merkintöjä. Kirjaa tähän edellisen vastaavan (tai edellisen viikon) suunnittelemat tarjottavat.<button class="big sm" style="margin-top:8px" onclick="setMan('+q+')">Kirjaa tarjottavat</button></div>'+del+'</section>';
+if(g!="a"){h+='<div class="box" style="background:var(--bl);border-color:var(--bl2)"><div class="bt" style="color:var(--blt)">TAVOITE – paljonko tarvitaan</div>';
+[["m","Makeaa"],["s","Suolaista"]].forEach(function(x){var t=x[0],ov=e.t&&(t=="m"?e.om:e.os)!=null;h+='<div class="row"><span><span class="dot '+t+'"></span>'+x[1]+'</span>'+stp(tgt(e,t),"setT("+q+",'"+t+"',$)",10)+(ov?'<button class="x" onclick="resetT('+q+",'"+t+"')\">oletus "+base(e,t)+'</button>':"")+'</div>'});h+='</div>'}
+h+='<div class="box" style="background:var(--gl);border-color:var(--pri)"><div class="bt" style="color:var(--glt)">'+(g=="a"?"EDELLISELLÄ VIIKOLLA SUUNNITELLUT MÄÄRÄT":"SUUNNITELMA – valitse tarjottavat")+'</div>';
+var tot=0,fr="";
+if(g=="a"){ids.forEach(function(pid){tot+=(pl[pid]||0)*P(pid).per;h+=prow(e,pid,q)});h+='<div class="st ok">Vähennetään yhteensä '+tot+' kpl</div>'}else h+=sect(e,"m",q)+sect(e,"s",q);
+h+='</div>';
+ids.forEach(function(pid){var v=(pl[pid]||0)*P(pid).per;if(!v)return;var a=before(pid,e)-v;fr+='<div'+(a<0?' style="color:var(--badt);font-weight:700"':"")+'>'+esc(P(pid).n)+': '+(a<0?"PUUTTUU "+(-a)+" kpl":"jää "+a+" kpl")+'</div>'+(a<0&&g!="a"&&before(pid,e)>=0?'<div style="margin:2px 0 8px">'+repl(e,pid)+'</div>':"")});
+if(fr)h+='<div class="box"'+(fr.indexOf("PUUTTUU")>=0?' style="background:var(--bad);border-color:var(--badt)"':"")+'><div class="bt">PAKASTIN TÄMÄN TILAISUUDEN JÄLKEEN</div>'+fr+'</div>';
+return h+del+'</section>'}
+function viewW(){
+if(!fpids().length)return'<h2>Suunnitelma</h2><div class="card">Lisää ensin pakastimen tuotteet.</div><button class="big" onclick="go(0)">← Pakastimeen</button>';
+var h='<h2>Suunnitelma</h2>',sh=fpids().filter(function(id){return rem(id)<0}).map(function(id){var o=origin(id);return'<div>'+esc(P(id).n)+' <b>'+(-rem(id))+' kpl</b>'+(o?' – <button class="lk" onclick="jump(\''+o.id+'\')">'+esc(when(o))+' →</button>':"")+'</div>'});
+if(sh.length)h+='<div class="st bad"><b>Pakastimesta puuttuu:</b>'+sh.join("")+'</div>';
+
+[["Kuluva viikko",["a","b"]],["Ensi viikko keskiviikkoon asti",["c"]]].forEach(function(x){h+='<h2>'+x[0]+'</h2>';x[1].forEach(function(g){S.ev.filter(function(e){return e.g==g}).forEach(function(e){h+=card(e)});if(g!="a")h+='<button class="big ghost" style="margin-bottom:14px" onclick="addE(\''+g+'\')">+ Ylimääräinen tilaisuus</button>'})});
+h+='<button class="big" onclick="go(2)">Luo yhteenveto →</button><details><summary>Oletusmäärät tilaisuuksille</summary>';
+S.tpl.forEach(function(t){h+='<div class="card"><b>'+esc(t.n)+'</b>';[["m","Makeaa"],["s","Suolaista"]].forEach(function(x){h+='<div class="row"><span>'+x[1]+'</span>'+stp(t[x[0]],"setD('"+t.id+"','"+x[0]+"',$)",10)+'</div>'});h+='</div>'});
+h+='</details>'+rb();
+return h}
+function lappu(){var out=[];["b","c"].forEach(function(g){S.ev.forEach(function(e){if(e.g!=g||e.off)return;var r=[];fpids().forEach(function(id){var k=(e.plan||{})[id]||0,p=P(id);if(k>0)r.push({n:p.n,k:k,u:p.u,v:k*p.per})});if(r.length)out.push({e:e,g:g,r:r})})});return out}
+function copyL(){var t="SULATETTAVAT TUOTTEET"+(S.pn?" – "+S.pn:"")+"\n";lappu().forEach(function(o){t+="\n"+nm(o.e)+" ("+(o.g=="b"?"kuluva":"ensi")+" viikko)\n";o.r.forEach(function(r){t+="- "+r.n+": "+r.k+" "+r.u+" ("+r.v+" kpl)\n"})});
+var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);document.getElementById("cp").textContent=ok?"Kopioitu ✔":"Kopiointi ei onnistunut"}
+function viewL(){var h='<h2>Lappu emännille</h2><div class="card noprint"><input style="width:100%" placeholder="Viikko tai päivämäärä, esim. Viikko 49" value="'+esc(S.pn||"")+'" onchange="S.pn=this.value;save();render()"></div>';var L=lappu();
+if(!L.length)return h+'<div class="card mut">Valitse ensin tarjottavat välilehdellä 2. Suunnitelma.</div>';
+h+='<div class="card lp"><h3>Sulatettavat tuotteet'+(S.pn?" – "+esc(S.pn):"")+'</h3>';
+L.forEach(function(o){h+='<p style="margin:14px 0 0"><b>'+esc(nm(o.e))+'</b> <span class="mut">('+(o.g=="b"?"kuluva":"ensi")+' viikko)</span></p><ul style="margin:4px 0;padding-left:22px">';o.r.forEach(function(r){h+='<li>'+esc(r.n)+': <b>'+r.k+' '+esc(r.u)+'</b> <span class="mut">('+r.v+' kpl)</span></li>'});h+="</ul>"});
+return h+'</div><button class="big noprint" id="cp" onclick="copyL()">Kopioi teksti</button>'}
+function render(){document.getElementById("app").innerHTML=head()+[viewF,viewW,viewL][S.tab]()}
+render();
+</script></body></html>
